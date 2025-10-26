@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "iPhone 15",
+    "category": "Phones",
+    "price": 1200,
+    "image": "images/iphone15.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Dell Laptop XPS",
+    "category": "Laptops",
+    "price": 900,
+    "image": "images/dellxps.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Men T-Shirt",
+    "category": "Clothes",
+    "price": 20,
+    "image": "images/men-tshirt.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Rice Pack 5kg",
+    "category": "Groceries",
+    "price": 15,
+    "image": "images/rice.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Paracetamol 10 Tablets",
+    "category": "Medicines",
+    "price": 5,
+    "image": "images/paracetamol.jpg"
+  },
+  {
+    "id": 1761476668567,
+    "name": "Iphone 17 air",
+    "category": "Phones",
+    "price": 69000,
+    "image": ""
+  }
+]

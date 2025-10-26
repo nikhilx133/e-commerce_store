@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netsify Store</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1>Netsify Store</h1>
+    <a href="cart.html">Cart 🛒</a>
+    <a href="admin.html">Admin</a>
+</header>
+
+<main>
+    <h2>Products</h2>
+
+    <div id="category-filters">
+        <button onclick="filterCategory('All')">All</button>
+        <button onclick="filterCategory('Phones')">Phones</button>
+        <button onclick="filterCategory('Laptops')">Laptops</button>
+        <button onclick="filterCategory('Clothes')">Clothes</button>
+        <button onclick="filterCategory('Groceries')">Groceries</button>
+        <button onclick="filterCategory('Medicines')">Medicines</button>
+    </div>
+
+    <div id="products-container" class="products-grid"></div>
+</main>
+
+
+<script src="js/script.js"></script>
+<script>
+fetch('/api/products')
+.then(res => res.json())
+.then(data => displayProducts(data));
+
+function displayProducts(products){
+    const container = document.getElementById('products-container');
+    container.innerHTML = '';
+    products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+            <img src="${p.image}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p>Category: ${p.category}</p>
+            <p>Price: $${p.price}</p>
+            <button onclick="addToCart(${p.id})">Add to Cart</button>
+        `;
+        container.appendChild(card);
+    });
+}
+
+// Cart logic
+function addToCart(id){
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    cart.push(id);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert('Added to cart!');
+}
+</script>
+</body>
+</html>

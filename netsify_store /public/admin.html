@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Netsify Store</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1>Admin Panel</h1>
+    <a href="index.html">Home</a>
+</header>
+
+<main>
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+
+    <div id="admin-section" style="display:none;">
+        <h2>Products</h2>
+        <div id="product-list"></div>
+        <h3>Add Product</h3>
+        <input type="text" id="prod-name" placeholder="Name">
+        <select id="prod-category">
+            <option value="Phones">Phones</option>
+            <option value="Laptops">Laptops</option>
+            <option value="Clothes">Clothes</option>
+            <option value="Groceries">Groceries</option>
+            <option value="Medicines">Medicines</option>
+        </select>
+        <input type="number" id="prod-price" placeholder="Price">
+        <input type="text" id="prod-image" placeholder="Image path">
+        <button onclick="addProduct()">Add Product</button>
+    </div>
+</main>
+
+<script>
+let isAdmin = false;
+function addProduct(){
+    const name = document.getElementById('prod-name').value;
+    const category = document.getElementById('prod-category').value;
+    const price = parseFloat(document.getElementById('prod-price').value);
+    const image = document.getElementById('prod-image').value;
+
+    if(!name || !category || !price || !image){
+        alert('Please fill all fields!');
+        return;
+    }
+
+    fetch('/api/products', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({id: Date.now(), name, category, price, image})
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        loadProducts();
+    });
+}
+
+function login(){
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    fetch('/api/admin/login', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({username, password})
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            isAdmin = true;
+            document.getElementById('admin-section').style.display = 'block';
+            loadProducts();
+        } else {
+            alert('Login failed!');
+        }
+    });
+}
+
+function loadProducts(){
+    fetch('/api/products')
+    .then(res => res.json())
+    .then(products => {
+        const container = document.getElementById('product-list');
+        container.innerHTML = '';
+        products.forEach(p => {
+            const div = document.createElement('div');
+            div.innerHTML = `${p.name} - $${p.price} <button onclick="deleteProduct(${p.id})">Delete</button>`;
+            container.appendChild(div);
+        });
+    });
+}
+
+function addProduct(){
+    const name = document.getElementById('prod-name').value;
+    const category = document.getElementById('prod-category').value;
+    const price = parseFloat(document.getElementById('prod-price').value);
+    const image = document.getElementById('prod-image').value;
+
+    fetch('/api/products', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({id: Date.now(), name, category, price, image})
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        loadProducts();
+    });
+}
+
+function deleteProduct(id){
+    fetch('/api/products/' + id, { method: 'DELETE' })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        loadProducts();
+    });
+}
+</script>
+</body>
+</html>
